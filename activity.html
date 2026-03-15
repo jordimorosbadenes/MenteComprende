@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MenteComprende - Actividad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="index.html" class="back-button">← Volver</a>
+    <a href="index.html" class="header-logo">
+      🧠 <span>MenteComprende</span>
+    </a>
+    <span id="header-title" class="header-title"></span>
+  </header>
+
+  <!-- Barra de progreso -->
+  <div class="progress-bar-container">
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de la actividad -->
+  <div id="activity-container" class="activity-container">
+    <!-- Instrucción -->
+    <div class="instruction-bar">
+      <p id="instruction-text" class="instruction-text"></p>
+      <p id="item-counter" class="item-counter"></p>
+    </div>
+
+    <!-- Área de juego -->
+    <div id="game-area" class="game-area">
+      <!-- Zona draggable -->
+      <div class="draggable-zone">
+        <div id="draggable" class="draggable-item"></div>
+        <span id="draggable-label" class="element-label"></span>
+      </div>
+
+      <!-- Zona target -->
+      <div class="target-zone">
+        <div id="drop-target" class="target-area"></div>
+        <span id="target-label" class="element-label"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de recompensa (por ítem) -->
+  <div id="reward-overlay" class="reward-overlay">
+    <div class="reward-stars">⭐🌟⭐</div>
+    <p class="reward-message">¡Muy bien!</p>
+    <p id="reward-feedback" class="reward-feedback"></p>
+    <button id="next-button" class="next-button" type="button">
+      Siguiente <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Pantalla de actividad completada -->
+  <div id="completed-overlay" class="reward-overlay">
+    <div class="completed-screen">
+      <div class="trophy">🏆</div>
+      <h2>¡Actividad completada!</h2>
+      <p>Has terminado todos los ejercicios. ¡Buen trabajo!</p>
+      <a href="index.html" class="next-button home-button">
+        Volver al inicio <span class="arrow">🏠</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Contenedor de confeti -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/svgs.js"></script>
+  <script src="js/activity.js"></script>
+
+</body>
+</html>

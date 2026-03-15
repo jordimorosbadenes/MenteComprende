@@ -1,0 +1,591 @@
+/* ===========================================
+   MenteComprende - Estilos principales
+   =========================================== */
+
+/* --- Reset y Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #E8F0FE 0%, #F3E5F5 50%, #FFF3E0 100%);
+  min-height: 100vh;
+  color: #333;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* --- Header --- */
+.header {
+  background: white;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #5B8DEF;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-logo span {
+  background: linear-gradient(135deg, #5B8DEF, #9C27B0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: #f0f4ff;
+  color: #5B8DEF;
+  border: 2px solid #5B8DEF;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.back-button:hover {
+  background: #5B8DEF;
+  color: white;
+}
+
+.header-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #555;
+  margin-left: auto;
+}
+
+/* --- Página Principal --- */
+.main-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.welcome-section h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.welcome-section p {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* --- Grid de Actividades --- */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.activity-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+  border-left: 6px solid var(--card-color, #5B8DEF);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.activity-card.unavailable {
+  opacity: 0.55;
+  cursor: default;
+  filter: grayscale(30%);
+}
+
+.activity-card.unavailable:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.activity-card .card-icon {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+}
+
+.activity-card .card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.activity-card .card-description {
+  font-size: 0.95rem;
+  color: #888;
+  flex: 1;
+}
+
+.activity-card .card-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--card-color, #5B8DEF);
+  color: white;
+  align-self: flex-start;
+}
+
+.activity-card .card-badge.coming-soon {
+  background: #ccc;
+  color: #666;
+}
+
+/* --- Página de Actividad --- */
+.activity-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* Instrucción */
+.instruction-bar {
+  background: white;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+.instruction-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #444;
+}
+
+.item-counter {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 0.3rem;
+}
+
+/* Área de juego */
+.game-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* Contenedor del draggable */
+.draggable-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.draggable-item {
+  width: 150px;
+  height: 150px;
+  cursor: grab;
+  transition: transform 0.2s, filter 0.2s;
+  touch-action: none;
+  position: relative;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+.draggable-item svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.draggable-item.dragging {
+  position: fixed;
+  z-index: 1000;
+  cursor: grabbing;
+  transform: scale(1.1);
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
+  transition: none;
+}
+
+/* Labels debajo de los elementos */
+.element-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #666;
+  text-align: center;
+}
+
+/* Zona del target */
+.target-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.target-area {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px dashed #ccc;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.5);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  position: relative;
+}
+
+.target-area svg {
+  width: 85%;
+  height: 85%;
+  pointer-events: none;
+}
+
+.target-area.drag-over {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.1);
+  transform: scale(1.05);
+}
+
+.target-area.success {
+  border-color: #4CAF50;
+  border-style: solid;
+  background: rgba(76, 175, 80, 0.15);
+}
+
+/* --- Animaciones de pista (hint) --- */
+@keyframes hint-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.3) drop-shadow(0 0 15px rgba(255,200,0,0.6)); }
+}
+
+.hint-active {
+  animation: hint-pulse 1s ease-in-out infinite;
+}
+
+@keyframes hint-target-pulse {
+  0%, 100% { border-color: #ccc; background: rgba(255,255,255,0.5); }
+  50% { border-color: #FFB300; background: rgba(255,179,0,0.15); box-shadow: 0 0 20px rgba(255,179,0,0.3); }
+}
+
+.hint-target-active {
+  animation: hint-target-pulse 1s ease-in-out infinite;
+}
+
+/* --- Pantalla de recompensa --- */
+.reward-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  padding: 2rem;
+}
+
+.reward-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reward-stars {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: reward-bounce 0.6s ease-out;
+}
+
+@keyframes reward-bounce {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.reward-message {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #4CAF50;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.reward-feedback {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 500px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* --- Botón siguiente --- */
+.next-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: #5B8DEF;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(91,141,239,0.3);
+}
+
+.next-button:hover {
+  background: #4A7CD8;
+  transform: scale(1.05);
+}
+
+.next-button .arrow {
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.next-button:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Botón volver al inicio desde recompensa final */
+.home-button {
+  background: #4CAF50;
+  box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+}
+
+.home-button:hover {
+  background: #43A047;
+}
+
+/* --- Confeti --- */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 600;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* --- Barra de progreso --- */
+.progress-bar-container {
+  padding: 0.4rem 1.5rem;
+  background: #f8f9ff;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5B8DEF, #4CAF50);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+/* --- Actividad completada --- */
+.completed-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 70px);
+  padding: 2rem;
+  text-align: center;
+}
+
+.completed-screen .trophy {
+  font-size: 6rem;
+  margin-bottom: 1rem;
+  animation: reward-bounce 0.8s ease-out;
+}
+
+.completed-screen h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #4CAF50;
+  margin-bottom: 0.5rem;
+}
+
+.completed-screen p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.8rem 1rem;
+  }
+
+  .header-logo {
+    font-size: 1.3rem;
+  }
+
+  .header-title {
+    font-size: 1rem;
+  }
+
+  .welcome-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .welcome-section p {
+    font-size: 1rem;
+  }
+
+  .activities-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .activity-card {
+    padding: 1.5rem;
+  }
+
+  .instruction-text {
+    font-size: 1.2rem;
+  }
+
+  .game-area {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  .draggable-item {
+    width: 120px;
+    height: 120px;
+  }
+
+  .target-area {
+    width: 160px;
+    height: 160px;
+  }
+
+  .reward-message {
+    font-size: 1.8rem;
+  }
+
+  .reward-feedback {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-area {
+    gap: 1.5rem;
+    padding: 0.5rem;
+  }
+
+  .draggable-item {
+    width: 100px;
+    height: 100px;
+  }
+
+  .target-area {
+    width: 140px;
+    height: 140px;
+  }
+
+  .instruction-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* --- Utilidades --- */
+.hidden {
+  display: none !important;
+}
